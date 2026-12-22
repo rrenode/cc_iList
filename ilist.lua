@@ -77,7 +77,13 @@ local function sync()
     status = ok and "Connected" or tostring(err)
 end
 
-local function draw()
+local monitor = peripheral.find("monitor")
+
+if monitor then
+    monitor.setTextScale(0.5)
+end
+
+local function render()
     local w, h = term.getSize()
 
     term.setBackgroundColor(colors.black)
@@ -118,6 +124,17 @@ local function draw()
     term.setTextColor(colors.white)
     term.setCursorPos(math.min(w, 9 + #search), 2)
     term.setCursorBlink(true)
+end
+
+local function draw()
+    render()
+
+    if monitor then
+        local previous = term.redirect(monitor)
+        render()
+        monitor.setCursorBlink(false)
+        term.redirect(previous)
+    end
 end
 
 sync()
@@ -182,8 +199,12 @@ while running do
         offset = offset + a
         filter()
 
-    elseif event == "mouse_click" then
+    elseif event == "mouse_click" or event == "monitor_touch" then
         local _, h = term.getSize()
+    
+        if event == "monitor_touch" and monitor then
+            _, h = monitor.getSize()
+        end
 
         if c >= 4 and c < h then
             local item = filtered[offset + c - 3]
