@@ -209,6 +209,8 @@ while running do
         (event == "monitor_touch" and monitor
         and a == peripheral.getName(monitor)) then
     
+        local _, h = term.getSize()    
+        
         if event == "monitor_touch" and monitor then
             _, h = monitor.getSize()
         end
