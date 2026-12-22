@@ -77,11 +77,17 @@ local function sync()
     status = ok and "Connected" or tostring(err)
 end
 
-local monitor = peripheral.find("monitor")
+local monitor
 
-if monitor then
-    monitor.setTextScale(0.5)
+local function detectMonitor()
+    monitor = peripheral.find("monitor")
+
+    if monitor then
+        monitor.setTextScale(0.5)
+    end
 end
+
+detectMonitor()
 
 local function render()
     local w, h = term.getSize()
