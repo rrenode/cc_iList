@@ -1,4 +1,4 @@
-local base = "https://raw.githubusercontent.com/USER/REPO/main/"
+local base = "https://raw.githubusercontent.com/rrenode/cc_iList/main/"
 
 for _, name in ipairs({"supaWdb.lua", "ilist.lua"}) do
     print("Downloading " .. name)
