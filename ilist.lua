@@ -205,8 +205,9 @@ while running do
         offset = offset + a
         filter()
 
-    elseif event == "mouse_click" or event == "monitor_touch" then
-        local _, h = term.getSize()
+    elseif event == "mouse_click" or
+        (event == "monitor_touch" and monitor
+        and a == peripheral.getName(monitor)) then
     
         if event == "monitor_touch" and monitor then
             _, h = monitor.getSize()
@@ -236,10 +237,13 @@ while running do
         sync()
         timer = os.startTimer(10)
 
-    elseif event == "peripheral" then
+    elseif event == "peripheral"
+        or event == "peripheral_detach" then
+        detectMonitor()
         sync()
-
-    elseif event == "term_resize" then
+    
+    elseif event == "term_resize"
+        or event == "monitor_resize" then
         filter()
     end
 end
